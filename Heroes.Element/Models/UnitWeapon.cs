@@ -42,6 +42,17 @@ public class UnitWeapon
     public double DamageScaling { get; set; }
 
     /// <summary>
+    /// Gets or sets the formula that works out the damage at a level, e.g. <c>scaled(26,0.0400390625)</c>.
+    /// It is <see langword="null"/> if the damage doesn't scale.
+    /// </summary>
+    /// <remarks>
+    /// <c>scaled(base,scaling)</c> is the base value scaled one level at a time, rounding down to a step of 1/4096 after each level, with the scaling the game stores.
+    /// The game shows the damage to 1 decimal.
+    /// </remarks>
+    [JsonPropertyName("damageFormula")]
+    public string? DamageFormula { get; set; }
+
+    /// <summary>
     /// Gets or sets a collection of attribute factors. These are the damage value by the attribute.
     /// </summary>
     [JsonPropertyName("damageFactors")]

@@ -145,8 +145,10 @@ public class HeroUnitsConverterTests
                   "life": {
                     "amount": 0,
                     "scale": 0,
+                    "amountFormula": null,
                     "regenRate": 0,
                     "regenScale": 0,
+                    "regenRateFormula": null,
                     "type": null
                   },
                   "energy": {
@@ -157,8 +159,10 @@ public class HeroUnitsConverterTests
                   "shield": {
                     "amount": 0,
                     "scale": 0,
+                    "amountFormula": null,
                     "regenRate": 0,
                     "regenScale": 0,
+                    "regenRateFormula": null,
                     "regenDelay": 0,
                     "type": null
                   },

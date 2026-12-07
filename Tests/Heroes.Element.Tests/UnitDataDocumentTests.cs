@@ -88,8 +88,10 @@ public class UnitDataDocumentTests
               "life": {
                 "amount": 500,
                 "scale": 0.04,
+                "amountFormula": "scaled(500,0.0400390625)",
                 "regenRate": 2.5,
                 "regenScale": 0.04,
+                "regenRateFormula": "scaled(0.15625,0.0400390625)*16",
                 "type": "Health"
               },
               "energy": {
@@ -100,8 +102,10 @@ public class UnitDataDocumentTests
               "shield": {
                 "amount": 200,
                 "scale": 0.03,
+                "amountFormula": "scaled(200,0.030029296875)",
                 "regenRate": 10,
                 "regenScale": 0.03,
+                "regenRateFormula": "scaled(0.625,0.030029296875)*16",
                 "regenDelay": 3,
                 "type": "Shields"
               },
@@ -132,7 +136,8 @@ public class UnitDataDocumentTests
                   "minimumRange": 0,
                   "period": 1.0,
                   "damage": 50,
-                  "damageScale": 0.04
+                  "damageScale": 0.04,
+                  "damageFormula": "scaled(50,0.0400390625)"
                 }
               ],
               "abilities": {
@@ -186,8 +191,10 @@ public class UnitDataDocumentTests
         // life
         unit.Life.LifeMax.Should().Be(500);
         unit.Life.LifeMaxScaling.Should().Be(0.04);
+        unit.Life.LifeMaxFormula.Should().Be("scaled(500,0.0400390625)");
         unit.Life.LifeRegenerationRate.Should().Be(2.5);
         unit.Life.LifeRegenerationRateScaling.Should().Be(0.04);
+        unit.Life.LifeRegenerationRateFormula.Should().Be("scaled(0.15625,0.0400390625)*16");
         unit.Life.LifeType!.RawText.Should().Be("Health");
 
         // energy
@@ -198,8 +205,10 @@ public class UnitDataDocumentTests
         // shield
         unit.Shield.ShieldMax.Should().Be(200);
         unit.Shield.ShieldMaxScaling.Should().Be(0.03);
+        unit.Shield.ShieldMaxFormula.Should().Be("scaled(200,0.030029296875)");
         unit.Shield.ShieldRegenerationRate.Should().Be(10);
         unit.Shield.ShieldRegenerationRateScaling.Should().Be(0.03);
+        unit.Shield.ShieldRegenerationRateFormula.Should().Be("scaled(0.625,0.030029296875)*16");
         unit.Shield.ShieldRegenerationDelay.Should().Be(3);
 
         // playstyles
@@ -223,6 +232,7 @@ public class UnitDataDocumentTests
         unit.Weapons[0].Period.Should().Be(1.0);
         unit.Weapons[0].Damage.Should().Be(50);
         unit.Weapons[0].DamageScaling.Should().Be(0.04);
+        unit.Weapons[0].DamageFormula.Should().Be("scaled(50,0.0400390625)");
 
         // abilities
         unit.Abilities[AbilityTier.Basic].Should().ContainSingle();

@@ -113,8 +113,10 @@ public class HeroSerializerTests
             {
                 LifeMax = 2500,
                 LifeMaxScaling = 0.04,
+                LifeMaxFormula = "scaled(2500,0.0400390625)",
                 LifeRegenerationRate = 5.5,
                 LifeRegenerationRateScaling = 0.05,
+                LifeRegenerationRateFormula = "scaled(0.34375,0.050048828125)*16",
                 LifeType = new GameStringText("Health"),
             },
             Energy = new UnitEnergy
@@ -146,6 +148,7 @@ public class HeroSerializerTests
                     Range = 5.5,
                     IsDisabled = true,
                     DamageScaling = 0.02,
+                    DamageFormula = "scaled(100,0.02001953125)",
                     MinimumRange = 1.0,
                     AttributeFactors = new Dictionary<string, double> { { "Strength", 1.0 }, { "Agility", 0.5 } },
                     VitalCost = new Dictionary<VitalType, double> { { VitalType.Energy, 20.0 } },
@@ -261,8 +264,10 @@ public class HeroSerializerTests
               "life": {
                 "amount": 2500,
                 "scale": 0.04,
+                "amountFormula": "scaled(2500,0.0400390625)",
                 "regenRate": 5.5,
                 "regenScale": 0.05,
+                "regenRateFormula": "scaled(0.34375,0.050048828125)*16",
                 "type": "Health"
               },
               "energy": {
@@ -302,6 +307,7 @@ public class HeroSerializerTests
                   "period": 1,
                   "damage": 100,
                   "damageScale": 0.02,
+                  "damageFormula": "scaled(100,0.02001953125)",
                   "damageFactors": {
                     "Strength": 1,
                     "Agility": 0.5
