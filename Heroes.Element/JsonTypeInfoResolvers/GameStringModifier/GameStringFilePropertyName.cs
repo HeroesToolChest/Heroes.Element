@@ -9,7 +9,7 @@ public class GameStringFilePropertyName : SortedDictionary<string, GameStringFil
     /// Initializes a new instance of the <see cref="GameStringFilePropertyName"/> class.
     /// </summary>
     public GameStringFilePropertyName()
-        : base(StringComparer.OrdinalIgnoreCase)
+        : base(StringComparer.Ordinal)
     {
     }
 }

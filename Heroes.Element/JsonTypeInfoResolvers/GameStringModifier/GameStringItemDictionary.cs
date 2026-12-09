@@ -9,7 +9,7 @@ public class GameStringItemDictionary : SortedDictionary<string, GameStringFileP
     /// Initializes a new instance of the <see cref="GameStringItemDictionary"/> class.
     /// </summary>
     public GameStringItemDictionary()
-        : base(StringComparer.OrdinalIgnoreCase)
+        : base(StringComparer.Ordinal)
     {
     }
 }
