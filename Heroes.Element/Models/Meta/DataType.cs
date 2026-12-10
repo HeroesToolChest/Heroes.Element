@@ -26,6 +26,11 @@ public enum DataType
     UnitData,
 
     /// <summary>
+    /// Indicates ability link data, the <c>id</c>s of the ability links by their index.
+    /// </summary>
+    AbilLinkData,
+
+    /// <summary>
     /// Indicates announcer pack data.
     /// </summary>
     AnnouncerPackData,

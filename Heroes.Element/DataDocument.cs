@@ -13,7 +13,9 @@ public static class DataDocument
     /// <param name="gameStringsDocument">The optional JSON document containing the gamestrings.</param>
     /// <returns>An <see cref="IElementDocument"/> instance of the appropriate data document type.</returns>
     /// <exception cref="JsonException">The JSON document does not contain a valid <c>meta</c> property or <c>dataType</c>.</exception>
-    /// <exception cref="ArgumentException">The <c>dataType</c> value is not recognized.</exception>
+    /// <exception cref="ArgumentException">
+    /// The <c>dataType</c> value is not recognized, or it is <see cref="DataType.AbilLinkData"/>, which has no elements (load it with <see cref="AbilLinkDataDocument.Load(JsonDocument)"/>).
+    /// </exception>
     public static IElementDocument Load(JsonDocument dataDocument, GameStringsDocument? gameStringsDocument = null)
     {
         DataType dataType = GetDataType(dataDocument);
@@ -61,6 +63,7 @@ public static class DataDocument
             DataType.TypeDescriptionData => TypeDescriptionDataDocument.Load(dataDocument, gameStringsDocument),
             DataType.VeterancyData => VeterancyDataDocument.Load(dataDocument),
             DataType.VoiceLineData => VoiceLineDataDocument.Load(dataDocument, gameStringsDocument),
+            DataType.AbilLinkData => throw new ArgumentException($"The data type '{dataType}' has no elements, load it with {nameof(AbilLinkDataDocument)}.{nameof(AbilLinkDataDocument.Load)} instead.", nameof(dataDocument)),
             _ => throw new ArgumentException($"Unknown or not valid data type '{dataType}'.", nameof(dataDocument)),
         };
     }

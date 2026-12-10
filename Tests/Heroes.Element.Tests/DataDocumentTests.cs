@@ -229,6 +229,33 @@ public class DataDocumentTests
     }
 
     [TestMethod]
+    public void Load_WithAbilLinkDataType_ThrowsArgumentException()
+    {
+        // arrange
+        string json =
+        """
+        {
+            "meta": {
+                "hdpVersion": "5.0.0",
+                "itemsType": "Data",
+                "dataType": "AbilLinkData"
+            },
+            "items": {
+                "0": "AttackAbil"
+            }
+        }
+        """;
+
+        using JsonDocument jsonDocument = JsonDocument.Parse(json);
+
+        // act
+        Action act = () => DataDocument.Load(jsonDocument);
+
+        // assert
+        act.Should().Throw<ArgumentException>().WithMessage($"*{nameof(AbilLinkDataDocument)}*");
+    }
+
+    [TestMethod]
     public void Load_WithGameStringsDataType_ThrowsArgumentException()
     {
         // arrange
