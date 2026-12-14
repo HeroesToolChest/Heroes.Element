@@ -43,6 +43,75 @@ public class JsonTypeInfoModifiersTests
     }
 
     [TestMethod]
+    [DataRow("SortedSet", false)]
+    [DataRow("SortedSet", true)]
+    [DataRow("HashSet", false)]
+    [DataRow("HashSet", true)]
+    [DataRow("EnumerableOnly", false)]
+    [DataRow("EnumerableOnly", true)]
+    public void SerializationModifiers_IEnumerableCollectionKinds_PropertyShouldBeSerializedOnlyWithItems(string collectionKind, bool hasItem)
+    {
+        // arrange
+        GameStringItemDictionary gameStringItemDictionary = [];
+        JsonSerializerOptions jsonSerializerOptions = GetExtractSerializerOptions(gameStringItemDictionary, LocalizedTextOption.Extract);
+
+        // the kinds go through each way of checking for items: the non-generic ICollection, the covariant IReadOnlyCollection, and the enumerator
+        ISet<string> attributes = collectionKind switch
+        {
+            "SortedSet" => new SortedSet<string>(StringComparer.Ordinal),
+            "HashSet" => new HashSet<string>(StringComparer.Ordinal),
+            "EnumerableOnly" => new EnumerableOnlySet(),
+            _ => throw new ArgumentException($"Unknown collection kind {collectionKind}", nameof(collectionKind)),
+        };
+
+        if (hasItem)
+            attributes.Add("attr1");
+
+        Hero hero = new("id")
+        {
+            Attributes = attributes,
+        };
+
+        string json = JsonSerializer.Serialize(hero, jsonSerializerOptions);
+
+        // act
+        JsonDocument jsonDocument = JsonDocument.Parse(json);
+
+        // assert
+        jsonDocument.RootElement.TryGetProperty("attributes", out _).Should().Be(hasItem);
+
+        if (attributes is EnumerableOnlySet enumerableOnlySet)
+            enumerableOnlySet.OpenEnumerators.Should().Be(0);
+    }
+
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void SerializationModifiers_ListAndDictionary_PropertyShouldBeSerializedOnlyWithItems(bool hasItem)
+    {
+        // arrange
+        GameStringItemDictionary gameStringItemDictionary = [];
+        JsonSerializerOptions jsonSerializerOptions = GetExtractSerializerOptions(gameStringItemDictionary, LocalizedTextOption.Extract);
+
+        Unit unit = new("unitId");
+
+        if (hasItem)
+        {
+            unit.Weapons.Add(new UnitWeapon());
+            unit.Armor.Add(ArmorSet.Hero, new UnitArmor { BasicArmor = 10 });
+        }
+
+        string json = JsonSerializer.Serialize(unit, jsonSerializerOptions);
+
+        // act
+        JsonDocument jsonDocument = JsonDocument.Parse(json);
+
+        // assert
+        jsonDocument.RootElement.TryGetProperty("weapons", out _).Should().Be(hasItem);
+        jsonDocument.RootElement.TryGetProperty("armor", out _).Should().Be(hasItem);
+    }
+
+    [TestMethod]
     [DataRow(LocalizedTextOption.None)]
     [DataRow(LocalizedTextOption.Copy)]
     [DataRow(LocalizedTextOption.Extract)]
@@ -779,5 +848,76 @@ public class JsonTypeInfoModifiersTests
             },
         };
         return jsonSerializerOptions;
+    }
+
+    // a set with neither a non-generic ICollection nor an IReadOnlyCollection, so its items can only be found with an enumerator
+    // it counts the enumerators that are not disposed
+    private sealed class EnumerableOnlySet : ISet<string>
+    {
+        private readonly HashSet<string> _items = new(StringComparer.Ordinal);
+
+        public int OpenEnumerators { get; private set; }
+
+        public int Count => _items.Count;
+
+        public bool IsReadOnly => false;
+
+        public bool Add(string item) => _items.Add(item);
+
+        public void Clear() => _items.Clear();
+
+        public bool Contains(string item) => _items.Contains(item);
+
+        public void CopyTo(string[] array, int arrayIndex) => _items.CopyTo(array, arrayIndex);
+
+        public void ExceptWith(IEnumerable<string> other) => _items.ExceptWith(other);
+
+        public IEnumerator<string> GetEnumerator()
+        {
+            OpenEnumerators++;
+
+            return new TrackedEnumerator(this, _items.GetEnumerator());
+        }
+
+        public void IntersectWith(IEnumerable<string> other) => _items.IntersectWith(other);
+
+        public bool IsProperSubsetOf(IEnumerable<string> other) => _items.IsProperSubsetOf(other);
+
+        public bool IsProperSupersetOf(IEnumerable<string> other) => _items.IsProperSupersetOf(other);
+
+        public bool IsSubsetOf(IEnumerable<string> other) => _items.IsSubsetOf(other);
+
+        public bool IsSupersetOf(IEnumerable<string> other) => _items.IsSupersetOf(other);
+
+        public bool Overlaps(IEnumerable<string> other) => _items.Overlaps(other);
+
+        public bool Remove(string item) => _items.Remove(item);
+
+        public bool SetEquals(IEnumerable<string> other) => _items.SetEquals(other);
+
+        public void SymmetricExceptWith(IEnumerable<string> other) => _items.SymmetricExceptWith(other);
+
+        public void UnionWith(IEnumerable<string> other) => _items.UnionWith(other);
+
+        void ICollection<string>.Add(string item) => _items.Add(item);
+
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+
+        private sealed class TrackedEnumerator(EnumerableOnlySet owner, IEnumerator<string> inner) : IEnumerator<string>
+        {
+            public string Current => inner.Current;
+
+            object System.Collections.IEnumerator.Current => inner.Current;
+
+            public bool MoveNext() => inner.MoveNext();
+
+            public void Reset() => inner.Reset();
+
+            public void Dispose()
+            {
+                owner.OpenEnumerators--;
+                inner.Dispose();
+            }
+        }
     }
 }

@@ -32,10 +32,33 @@ public class JsonTypeInfoModifiers
             propertyInfo.PropertyType != typeof(string) &&
             !propertyInfo.Name.Equals(nameof(HeroPortrait.PartyFrames), StringComparison.OrdinalIgnoreCase))
         {
-            propertyInfo.ShouldSerialize = static (_, value) =>
-            {
-                return value is not IEnumerable enumerable || enumerable.GetEnumerator().MoveNext();
-            };
+            propertyInfo.ShouldSerialize = static (_, value) => HasItems(value);
+        }
+    }
+
+    // checks the count where there is one, as getting an enumerator allocates (a boxed struct, and for the sorted collections also a stack)
+    private static bool HasItems(object? value)
+    {
+        return value switch
+        {
+            ICollection collection => collection.Count > 0, // arrays, lists, dictionaries, and the sorted collections
+            IReadOnlyCollection<object> collection => collection.Count > 0, // hash sets of reference types, which have no non-generic ICollection
+            IEnumerable enumerable => HasAnyItem(enumerable),
+            _ => true,
+        };
+    }
+
+    private static bool HasAnyItem(IEnumerable enumerable)
+    {
+        IEnumerator enumerator = enumerable.GetEnumerator();
+
+        try
+        {
+            return enumerator.MoveNext();
+        }
+        finally
+        {
+            (enumerator as IDisposable)?.Dispose();
         }
     }
 
