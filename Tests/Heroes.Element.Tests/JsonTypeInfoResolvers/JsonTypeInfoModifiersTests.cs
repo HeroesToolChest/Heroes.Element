@@ -43,6 +43,64 @@ public class JsonTypeInfoModifiersTests
     }
 
     [TestMethod]
+    [DataRow(LocalizedTextOption.None)]
+    [DataRow(LocalizedTextOption.Copy)]
+    [DataRow(LocalizedTextOption.Extract)]
+    public void SerializationModifiers_GameStringTextSetHasNoValue_PropertyShouldNotBeSerialized(LocalizedTextOption localizedTextOption)
+    {
+        // arrange
+        GameStringItemDictionary gameStringItemDictionary = [];
+        JsonSerializerOptions jsonSerializerOptions = GetExtractSerializerOptions(gameStringItemDictionary, localizedTextOption);
+
+        Hero hero = new("heroId");
+        Emoticon emoticon = new("emoticonId");
+
+        string heroJson = JsonSerializer.Serialize(hero, jsonSerializerOptions);
+        string emoticonJson = JsonSerializer.Serialize(emoticon, jsonSerializerOptions);
+
+        // act
+        JsonDocument heroJsonDocument = JsonDocument.Parse(heroJson);
+        JsonDocument emoticonJsonDocument = JsonDocument.Parse(emoticonJson);
+
+        // assert
+        heroJsonDocument.RootElement.TryGetProperty("roles", out _).Should().BeFalse();
+        emoticonJsonDocument.RootElement.TryGetProperty("localizedAliases", out _).Should().BeFalse();
+        gameStringItemDictionary.Should().BeEmpty();
+    }
+
+    [TestMethod]
+    [DataRow(LocalizedTextOption.None, true)]
+    [DataRow(LocalizedTextOption.Copy, true)]
+    [DataRow(LocalizedTextOption.Extract, false)]
+    public void SerializationModifiers_GameStringTextSetHasValue_PropertyShouldBeSerializedUnlessExtracted(LocalizedTextOption localizedTextOption, bool shouldSerialize)
+    {
+        // arrange
+        GameStringItemDictionary gameStringItemDictionary = [];
+        JsonSerializerOptions jsonSerializerOptions = GetExtractSerializerOptions(gameStringItemDictionary, localizedTextOption);
+
+        Hero hero = new("heroId")
+        {
+            Roles =
+            {
+                new GameStringText("Role1"),
+            },
+        };
+        Emoticon emoticon = new("emoticonId");
+        emoticon.LocalizedAliases.Add(new GameStringText("alias1"));
+
+        string heroJson = JsonSerializer.Serialize(hero, jsonSerializerOptions);
+        string emoticonJson = JsonSerializer.Serialize(emoticon, jsonSerializerOptions);
+
+        // act
+        JsonDocument heroJsonDocument = JsonDocument.Parse(heroJson);
+        JsonDocument emoticonJsonDocument = JsonDocument.Parse(emoticonJson);
+
+        // assert
+        heroJsonDocument.RootElement.TryGetProperty("roles", out _).Should().Be(shouldSerialize);
+        emoticonJsonDocument.RootElement.TryGetProperty("localizedAliases", out _).Should().Be(shouldSerialize);
+    }
+
+    [TestMethod]
     public void SerializationModifiers_HeroProtraitPartyFrames_PropertyShouldBeSerialized()
     {
         // arrange

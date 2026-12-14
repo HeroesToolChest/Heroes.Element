@@ -70,9 +70,10 @@ public class JsonTypeInfoModifiers
         if (propertyInfo.PropertyType != typeof(GameStringText) && propertyInfo.PropertyType != typeof(ISet<GameStringText>))
             return;
 
+        // this replaces the IEnumerableModifier's ShouldSerialize, so an empty collection has to be skipped here too
         propertyInfo.ShouldSerialize = (element, value) =>
         {
-            if (value is null)
+            if (value is null || value is ISet<GameStringText> { Count: 0 })
                 return false;
 
             if (localizedTextOption == LocalizedTextOption.None)
