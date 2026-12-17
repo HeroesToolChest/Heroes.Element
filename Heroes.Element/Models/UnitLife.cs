@@ -41,12 +41,18 @@ public class UnitLife
     public double LifeRegenerationRateScaling { get; set; }
 
     /// <summary>
-    /// Gets or sets the formula that works out the life regeneration rate per second at a level, e.g. <c>scaled(0.1875,0.0400390625)*16</c>.
+    /// Gets or sets the formula that works out the life regeneration rate per second at a level, e.g. <c>scaledRegen(0.1875,0.0400390625)*16</c>.
     /// It is <see langword="null"/> if the rate doesn't scale.
     /// </summary>
     /// <remarks>
     /// The game stores the rate per game loop (16 per second) and scales that, so the formula scales the stored rate per game loop
-    /// (see <see cref="LifeMaxFormula"/> for <c>scaled</c>) and multiplies it by 16. The game shows it to 2 decimals, rounding a tie to even.
+    /// with <c>scaledRegen</c> and multiplies it by 16. The game shows it to 2 decimals, rounding a tie to even.
+    /// <para>
+    /// <c>scaledRegen(base,scaling)</c> scales the rate per game loop one level at a time: at each level, the rate times 16 is scaled
+    /// and rounded down to a step of 1/4096, then divided by 16 rounding toward zero to a step. For a positive rate this gives the same as
+    /// <c>scaled</c> (see <see cref="LifeMaxFormula"/>). For a negative rate, such as a unit that loses life over time, e.g. <c>scaledRegen(-3.125,0.044921875)*16</c>,
+    /// the game rounds back toward zero at each level, which <c>scaled</c> can't express.
+    /// </para>
     /// </remarks>
     [JsonPropertyName("regenRateFormula")]
     public string? LifeRegenerationRateFormula { get; set; }

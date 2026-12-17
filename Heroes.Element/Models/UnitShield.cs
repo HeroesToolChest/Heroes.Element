@@ -41,12 +41,12 @@ public class UnitShield
     public double ShieldRegenerationRateScaling { get; set; }
 
     /// <summary>
-    /// Gets or sets the formula that works out the shield regeneration rate per second at a level, e.g. <c>scaled(4.75,0.0400390625)*16</c>.
+    /// Gets or sets the formula that works out the shield regeneration rate per second at a level, e.g. <c>scaledRegen(4.75,0.0400390625)*16</c>.
     /// It is <see langword="null"/> if the rate doesn't scale.
     /// </summary>
     /// <remarks>
     /// The rate is taken to be stored per game loop (16 per second) and scaled there, as the life regeneration rate is,
-    /// so the formula scales the stored rate per game loop (see <see cref="ShieldMaxFormula"/> for <c>scaled</c>) and multiplies it by 16.
+    /// so the formula scales the stored rate per game loop with <c>scaledRegen</c> (see <see cref="UnitLife.LifeRegenerationRateFormula"/>) and multiplies it by 16.
     /// </remarks>
     [JsonPropertyName("regenRateFormula")]
     public string? ShieldRegenerationRateFormula { get; set; }
