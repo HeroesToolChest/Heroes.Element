@@ -2,17 +2,19 @@
 [![Build](https://github.com/HeroesToolChest/Heroes.Element/actions/workflows/build.yml/badge.svg)](https://github.com/HeroesToolChest/Heroes.Element/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/release/HeroesToolChest/Heroes.Element.svg)](https://github.com/HeroesToolChest/Heroes.Element/releases/latest) [![NuGet](https://img.shields.io/nuget/v/Heroes.Element.svg)](https://www.nuget.org/packages/Heroes.Element/)
 
-Heroes Element is a .NET library to read the JSON files from [Heroes Data Parser](https://github.com/HeroesToolChest/HeroesDataParser) and provides an API to access the data with multi-localization support.
+Heroes Element is a .NET library to read the JSON files from [Heroes Data Parser](https://github.com/HeroesToolChest/HeroesDataParser) and provides an API to access the data, with support for multiple locales.
 
-This library only supports JSON files generated from Heroes Data Parser `v5.0.0` or later.
+This library only supports JSON files generated from Heroes Data Parser `v5.0.0` or later. The `abillinkdata` file requires Heroes Data Parser `v6.0.0` or later.
 
 The JSON files are also available in the [Heroes Data](https://github.com/HeroesToolChest/heroes-data2) repository.
 
 ## Usage
 ### Data documents
-Each JSON data file has a matching data document class with a `Load` method that accepts a `JsonDocument` of the file. Each item in the file is returned as a model object.
+Each JSON data file has a matching data document class with a `Load` method that accepts a `JsonDocument` of the file. For the data files in the table below, each item in the file is returned as a model object.
 
-Data files are named `<data type>_<build>_<locale>.json`, such as `herodata_97039_enus.json`. If the localized text was extracted into separate gamestrings files, the locale is left off, such as `herodata_97039.json`.
+The `abillinkdata` file works differently. It is covered in [Ability links](#ability-links).
+
+Data files are named `<data type>_<build>_<locale>.json`, such as `herodata_97039_enus.json`. If the localized text was extracted into separate gamestrings files, the locale is left off, such as `herodata_97039.json`. The `abillinkdata` file has no localized text, so its name never has a locale, as in `abillinkdata_98858.json`.
 
 | Data file | Data document | Model |
 | --- | --- | --- |
@@ -37,7 +39,7 @@ Data files are named `<data type>_<build>_<locale>.json`, such as `herodata_9703
 | `veterancydata` | `VeterancyDataDocument` | `Veterancy` |
 | `voicelinedata` | `VoiceLineDataDocument` | `VoiceLine` |
 
-A data document takes ownership of the `JsonDocument` passed to `Load` and disposes it when the data document is disposed, so the `JsonDocument` should not be used or disposed separately.
+Every data document, including `AbilLinkDataDocument`, and `GameStringsDocument` take ownership of the `JsonDocument` passed to `Load` and dispose it when they are disposed, so the `JsonDocument` should not be used or disposed separately.
 
 ### Loading a data file
 Example of loading the `herodata` file.
@@ -70,11 +72,16 @@ bool found = dataDocument.TryGetElementById("Alarak", out Hero? hero);
 Hero byHyperlinkId = dataDocument.GetElementByHyperlinkId("Alarak");
 Hero byAttributeId = dataDocument.GetElementByAttributeId("Alar");
 
+// find a hero by its unit id (HeroDataDocument only)
+Hero byUnitId = dataDocument.GetHeroByUnitId("HeroAlarak");
+
 // get every item in the file
 IEnumerable<Hero> heroes = dataDocument.GetElements();
 ```
 
-`GetElementByHyperlinkId` and `GetElementByAttributeId` also have `TryGet...` versions.
+`GetElementByHyperlinkId`, `GetElementByAttributeId`, and `GetHeroByUnitId` also have `TryGet...` versions.
+
+Items are not cached. Each lookup reads the item from the `JsonDocument` and returns a new object, so lookups cannot be used after the data document is disposed. `GetElements` deserializes every item again each time it is enumerated, so store its result with `ToList()` if it will be enumerated more than once.
 
 ### Loading any data file
 If the type of data file isn't known ahead of time, `DataDocument.Load` reads the `meta.dataType` property and returns the matching data document.
@@ -92,7 +99,7 @@ Type elementType = document.ElementType;
 IEnumerable<IElementObject> elements = document.GetElementObjects();
 ```
 
-It throws a `JsonException` if `meta.dataType` is missing or not a recognized value, and an `ArgumentException` if it is not a data file type, such as `GameStrings`.
+It throws a `JsonException` if `meta.dataType` is missing or not a recognized value. It throws an `ArgumentException` if the file is not a data file type, such as `GameStrings`, or if it is `AbilLinkData`, which has no model objects and must be loaded with `AbilLinkDataDocument.Load` instead.
 
 ### Reading localized text
 Localized text is returned as a `GameStringText` from the [Heroes Locale Text](https://github.com/HeroesToolChest/Heroes.LocaleText) library, which provides the text in several forms, such as raw, colored, and plain text.
@@ -108,7 +115,9 @@ using GameStringsDocument gameStringsDocument = GameStringsDocument.Load(JsonDoc
 using HeroDataDocument dataDocument = HeroDataDocument.Load(JsonDocument.Parse(dataFile), gameStringsDocument);
 ```
 
-Every data document except `VeterancyDataDocument` accepts a gamestrings file. The data document does not dispose the `GameStringsDocument`.
+Every data document except `VeterancyDataDocument` and `AbilLinkDataDocument` accepts a gamestrings file. `RewardLicenseDataDocument` accepts one but does not use it, because reward licenses have no localized text.
+
+The data document does not dispose the `GameStringsDocument`. The gamestrings are applied each time an item is looked up, so the `GameStringsDocument` must not be disposed while the data document is still in use.
 
 Loading files that don't match does not throw. These properties show whether the two files go together:
 ```C#
@@ -128,7 +137,7 @@ bool isMatchedMapName = dataDocument.IsMatchedMapName;
 Each property is `true` when no gamestrings file is loaded.
 
 ### Updating the gamestring texts
-A data object's gamestrings can be updated from a different gamestrings file, such as one for a different locale, by loading that file with the `GameStringsDocument` class.
+A model object's gamestrings can be updated from a different gamestrings file, such as one for a different locale, by loading that file with the `GameStringsDocument` class.
 
 ```C#
 // load a gamestrings file
@@ -139,6 +148,7 @@ using GameStringsDocument gameStringsDocument = GameStringsDocument.Load(JsonDoc
 MetaGameStringProperties metaGameStringProperties = gameStringsDocument.Meta;
 
 // update an existing heroData instance with the new gamestrings
+// (heroData is a Hero from a HeroDataDocument, as in "Loading a data file" above)
 gameStringsDocument.UpdateGameStringTexts(heroData);
 
 // Or, use the extension method
@@ -163,6 +173,33 @@ foreach (string rewardLicenseId in skin.RewardLicenseIds)
     }
 }
 ```
+
+### Ability links
+The `abillinkdata` file, generated by Heroes Data Parser `v6.0.0` or later, maps each ability link index to the `id` of its ability. The index is the one the game gives an ability link while it loads the game data, such as the `m_abilLink` in a replay's game events. The same index can be a different ability in a different build or on a different map.
+
+Unlike the other data documents, `AbilLinkDataDocument` has no model objects. Its items are keyed by the index, and each value is the ability link's `id`.
+```C#
+using FileStream abilLinkFile = File.OpenRead("abillinkdata_98858.json");
+using AbilLinkDataDocument abilLinkDocument = AbilLinkDataDocument.Load(JsonDocument.Parse(abilLinkFile));
+
+// index -> id ("AlarakDiscordStrike")
+string id = abilLinkDocument.GetAbilLinkId(927);
+bool foundId = abilLinkDocument.TryGetAbilLinkId(927, out string? abilLinkId);
+
+// id -> index (927), case-sensitive
+int index = abilLinkDocument.GetAbilLink("AlarakDiscordStrike");
+bool foundIndex = abilLinkDocument.TryGetAbilLink("AlarakDiscordStrike", out int abilLink);
+
+// every index and id, in index order
+foreach ((int itemIndex, string itemId) in abilLinkDocument.GetAbilLinks())
+{
+    Console.WriteLine($"{itemIndex}: {itemId}");
+}
+
+int count = abilLinkDocument.Count;
+```
+
+`GetAbilLinkId` and `GetAbilLink` throw a `KeyNotFoundException` if the index or id is not in the file.
 
 ## Developing
 To build and compile the code, it is recommended to use the latest version of [Visual Studio 2026 or Visual Studio Code](https://visualstudio.microsoft.com/downloads/).
