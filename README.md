@@ -6,7 +6,7 @@ Heroes Element is a .NET library to read the JSON files from [Heroes Data Parser
 
 This library only supports JSON files generated from Heroes Data Parser `v5.0.0` or later. The `abillinkdata` file requires Heroes Data Parser `v6.0.0` or later.
 
-The JSON files are also available in the [Heroes Data](https://github.com/HeroesToolChest/heroes-data2) repository.
+The JSON files are also available in the [heroes-data2](https://github.com/HeroesToolChest/heroes-data2) repository.
 
 ## Usage
 ### Data documents
