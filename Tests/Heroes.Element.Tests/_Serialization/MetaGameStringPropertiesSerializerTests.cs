@@ -20,6 +20,7 @@ public class MetaGameStringPropertiesSerializerTests
             {
                 Locale = StormLocale.ENUS,
                 GameStringTextType = GameStringTextType.RawText,
+                HasLevelExpressions = true,
                 ConstantVars = new ConstantVars()
                 {
                     Replaced = true,
@@ -51,6 +52,7 @@ public class MetaGameStringPropertiesSerializerTests
               "gameStringText": {
                 "locale": "ENUS",
                 "textType": "RawText",
+                "hasLevelExpressions": true,
                 "constantVars": {
                   "replaced": true,
                   "preserved": true
@@ -85,6 +87,7 @@ public class MetaGameStringPropertiesSerializerTests
               "dataTypes": [],
               "gameStringText": {
                 "locale": "ENUS",
+                "hasLevelExpressions": false,
                 "constantVars": {
                   "replaced": false,
                   "preserved": false
@@ -166,6 +169,7 @@ public class MetaGameStringPropertiesSerializerTests
               ],
               "gameStringText": {
                 "locale": "ENUS",
+                "hasLevelExpressions": false,
                 "constantVars": {
                   "replaced": false,
                   "preserved": false
@@ -267,6 +271,7 @@ public class MetaGameStringPropertiesSerializerTests
               "gameStringText": {
                 "locale": "FRFR",
                 "textType": "ColoredText",
+                "hasLevelExpressions": false,
                 "constantVars": {
                   "replaced": false,
                   "preserved": true
@@ -333,6 +338,7 @@ public class MetaGameStringPropertiesSerializerTests
             {
                 Locale = StormLocale.ENUS,
                 GameStringTextType = GameStringTextType.RawText,
+                HasLevelExpressions = true,
                 ConstantVars = new ConstantVars()
                 {
                     Replaced = true,
@@ -359,6 +365,7 @@ public class MetaGameStringPropertiesSerializerTests
               "gameStringText": {
                 "locale": "ENUS",
                 "textType": "RawText",
+                "hasLevelExpressions": true,
                 "constantVars": {
                   "replaced": true,
                   "preserved": true
@@ -398,6 +405,7 @@ public class MetaGameStringPropertiesSerializerTests
               "dataTypes": [],
               "gameStringText": {
                 "locale": "ENUS",
+                "hasLevelExpressions": false,
                 "constantVars": {
                   "replaced": false,
                   "preserved": false

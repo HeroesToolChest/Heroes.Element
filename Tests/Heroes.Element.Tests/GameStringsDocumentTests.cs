@@ -134,6 +134,65 @@ public class GameStringsDocumentTests
     }
 
     [TestMethod]
+    public void MetaGameStringProperties_WithHasLevelExpressions_ReturnsTrue()
+    {
+        // arrange
+        string json =
+        """
+        {
+          "meta": {
+            "hdpVersion": "5.0.0",
+            "itemsType": "GameStrings",
+            "gameStringText": {
+              "locale": "ENUS",
+              "textType": "RawText",
+              "hasLevelExpressions": true
+            }
+          },
+          "items": {}
+        }
+        """;
+
+        using JsonDocument jsonDocument = JsonDocument.Parse(json);
+        GameStringsDocument document = GameStringsDocument.Load(jsonDocument);
+
+        // act
+        MetaGameStringProperties meta = document.Meta;
+
+        // assert
+        meta.GameStringTextProperties.HasLevelExpressions.Should().BeTrue();
+    }
+
+    [TestMethod]
+    public void MetaGameStringProperties_WithoutHasLevelExpressions_ReturnsFalse()
+    {
+        // arrange
+        string json =
+        """
+        {
+          "meta": {
+            "hdpVersion": "5.0.0",
+            "itemsType": "GameStrings",
+            "gameStringText": {
+              "locale": "ENUS",
+              "textType": "RawText"
+            }
+          },
+          "items": {}
+        }
+        """;
+
+        using JsonDocument jsonDocument = JsonDocument.Parse(json);
+        GameStringsDocument document = GameStringsDocument.Load(jsonDocument);
+
+        // act
+        MetaGameStringProperties meta = document.Meta;
+
+        // assert
+        meta.GameStringTextProperties.HasLevelExpressions.Should().BeFalse();
+    }
+
+    [TestMethod]
     public void MetaGameStringProperties_MultipleDataTypes_ReturnsSortedCollection()
     {
         // arrange

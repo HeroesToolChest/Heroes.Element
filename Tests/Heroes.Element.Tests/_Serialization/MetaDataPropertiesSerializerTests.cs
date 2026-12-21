@@ -21,6 +21,7 @@ public class MetaDataPropertiesSerializerTests
             {
                 Locale = StormLocale.ENUS,
                 GameStringTextType = GameStringTextType.RawText,
+                HasLevelExpressions = true,
                 ConstantVars = new ConstantVars()
                 {
                     Replaced = true,
@@ -51,6 +52,7 @@ public class MetaDataPropertiesSerializerTests
               "gameStringText": {
                 "locale": "ENUS",
                 "textType": "RawText",
+                "hasLevelExpressions": true,
                 "constantVars": {
                   "replaced": true,
                   "preserved": false
@@ -221,6 +223,7 @@ public class MetaDataPropertiesSerializerTests
               "gameStringText": {
                 "locale": "FRFR",
                 "textType": "ColoredText",
+                "hasLevelExpressions": false,
                 "constantVars": {
                   "replaced": false,
                   "preserved": true

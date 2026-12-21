@@ -17,6 +17,11 @@ public class GameStringTextProperties : IEquatable<GameStringTextProperties>
     public GameStringTextType? GameStringTextType { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the gamestrings contain level expressions, which are values that scale with the hero's level (e.g., "{{153:scaled(153,0.0400390625):0}}").
+    /// </summary>
+    public bool HasLevelExpressions { get; set; }
+
+    /// <summary>
     /// Gets or sets the properties for the constant variables used in the gamestrings.
     /// </summary>
     public ConstantVars ConstantVars { get; set; } = new();
@@ -37,6 +42,7 @@ public class GameStringTextProperties : IEquatable<GameStringTextProperties>
 
         return Locale == other.Locale &&
                GameStringTextType == other.GameStringTextType &&
+               HasLevelExpressions == other.HasLevelExpressions &&
                ConstantVars.Replaced == other.ConstantVars.Replaced &&
                ConstantVars.Preserved == other.ConstantVars.Preserved &&
                StyleVars.Replaced == other.StyleVars.Replaced &&
@@ -51,6 +57,7 @@ public class GameStringTextProperties : IEquatable<GameStringTextProperties>
         HashCode.Combine(
             Locale,
             GameStringTextType,
+            HasLevelExpressions,
             ConstantVars.Replaced,
             ConstantVars.Preserved,
             StyleVars.Replaced,

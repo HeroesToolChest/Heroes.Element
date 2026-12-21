@@ -349,6 +349,7 @@ public class ElementDocumentTests
               "gameStringText": {
                 "locale": "ENUS",
                 "textType": "RawText",
+                "hasLevelExpressions": true,
                 "constantVars": {
                   "replaced": true,
                   "preserved": true
@@ -378,11 +379,44 @@ public class ElementDocumentTests
         result.LocalizedText.Should().Be(LocalizedText.None);
         result.GameStringTextProperties!.Locale.Should().Be(StormLocale.ENUS);
         result.GameStringTextProperties.GameStringTextType.Should().Be(GameStringTextType.RawText);
+        result.GameStringTextProperties.HasLevelExpressions.Should().BeTrue();
         result.GameStringTextProperties.ConstantVars.Replaced.Should().BeTrue();
         result.GameStringTextProperties.StyleVars.Replaced.Should().BeTrue();
         result.GameStringTextProperties.ConstantVars.Preserved.Should().BeTrue();
         result.GameStringTextProperties.StyleVars.Preserved.Should().BeTrue();
         result.IsLegacy.Should().BeFalse();
+    }
+
+    [TestMethod]
+    public void MetaProperties_WithoutHasLevelExpressions_ReturnsFalse()
+    {
+        // arrange
+        string jsonData = """
+        {
+            "meta": {
+              "heroesVersion": "2.55.1.88122",
+              "hdpVersion": "5.0.0",
+              "itemsType": "Data",
+              "dataType": "Unknown",
+              "localizedText": "None",
+              "gameStringText": {
+                "locale": "ENUS",
+                "textType": "RawText"
+              }
+            },
+            "items": {}
+        }
+        """;
+
+        using JsonDocument jsonDocument = JsonDocument.Parse(jsonData);
+        TestElementBaseData elementData = new(jsonDocument, null);
+
+        // act
+        MetaDataProperties result = elementData.Meta;
+
+        // assert
+        result.GameStringTextProperties.Should().NotBeNull();
+        result.GameStringTextProperties!.HasLevelExpressions.Should().BeFalse();
     }
 
     [TestMethod]

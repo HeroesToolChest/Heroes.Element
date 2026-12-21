@@ -100,6 +100,20 @@ public class GameStringTextPropertiesTests
     }
 
     [TestMethod]
+    public void Equals_DifferentHasLevelExpressions_ReturnsFalse()
+    {
+        // arrange
+        GameStringTextProperties props1 = new() { HasLevelExpressions = true };
+        GameStringTextProperties props2 = new() { HasLevelExpressions = false };
+
+        // act
+        bool result = props1.Equals(props2);
+
+        // assert
+        result.Should().BeFalse();
+    }
+
+    [TestMethod]
     public void Equals_DifferentConstantVarsReplaced_ReturnsFalse()
     {
         // arrange
@@ -163,6 +177,7 @@ public class GameStringTextPropertiesTests
         {
             Locale = StormLocale.FRFR,
             GameStringTextType = GameStringTextType.PlainText,
+            HasLevelExpressions = true,
             ConstantVars = new() { Replaced = true, Preserved = false },
             StyleVars = new() { Replaced = false, Preserved = true },
         };
@@ -171,6 +186,7 @@ public class GameStringTextPropertiesTests
         {
             Locale = StormLocale.FRFR,
             GameStringTextType = GameStringTextType.PlainText,
+            HasLevelExpressions = true,
             ConstantVars = new() { Replaced = true, Preserved = false },
             StyleVars = new() { Replaced = false, Preserved = true },
         };
@@ -230,6 +246,7 @@ public class GameStringTextPropertiesTests
         {
             Locale = StormLocale.ENUS,
             GameStringTextType = GameStringTextType.RawText,
+            HasLevelExpressions = true,
             ConstantVars = new() { Replaced = true, Preserved = false },
             StyleVars = new() { Replaced = false, Preserved = true },
         };
@@ -238,6 +255,7 @@ public class GameStringTextPropertiesTests
         {
             Locale = StormLocale.ENUS,
             GameStringTextType = GameStringTextType.RawText,
+            HasLevelExpressions = true,
             ConstantVars = new() { Replaced = true, Preserved = false },
             StyleVars = new() { Replaced = false, Preserved = true },
         };
@@ -256,6 +274,21 @@ public class GameStringTextPropertiesTests
         // arrange
         GameStringTextProperties props1 = new() { Locale = StormLocale.ENUS };
         GameStringTextProperties props2 = new() { Locale = StormLocale.DEDE };
+
+        // act
+        int hashCode1 = props1.GetHashCode();
+        int hashCode2 = props2.GetHashCode();
+
+        // assert
+        hashCode1.Should().NotBe(hashCode2);
+    }
+
+    [TestMethod]
+    public void GetHashCode_DifferentHasLevelExpressions_ReturnsDifferentHashCode()
+    {
+        // arrange
+        GameStringTextProperties props1 = new() { HasLevelExpressions = true };
+        GameStringTextProperties props2 = new() { HasLevelExpressions = false };
 
         // act
         int hashCode1 = props1.GetHashCode();
