@@ -17,6 +17,8 @@ public class MapSerializerTests
             MapLink = "map_link_id",
             MapSize = new MapSize(200.0, 180.0),
             ReplayPreviewImage = "replay_preview.dds",
+            CustomMinimapImage = "custom_minimap.dds",
+            MinimapHoverImage = "minimap_hover.dds",
             LoadingScreenImage = "loading_screen.dds",
             MapObjectives =
             [
@@ -75,6 +77,8 @@ public class MapSerializerTests
                 "y": 180
               },
               "replayPreviewImage": "replay_preview.dds",
+              "customMinimapImage": "custom_minimap.dds",
+              "minimapHoverImage": "minimap_hover.dds",
               "loadingScreenImage": "loading_screen.dds",
               "mapObjectives": [
                 {

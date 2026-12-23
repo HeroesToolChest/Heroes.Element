@@ -70,6 +70,8 @@ public class MapDataDocumentTests
                 "y": 215
               },
               "replayPreviewImage": "storm_ui_homescreenbackground_battlefieldofeternity.dds",
+              "customMinimapImage": "customminimap_battlefieldofeternity.png",
+              "minimapHoverImage": "customminimap_hover_battlefieldofeternity.png",
               "loadingScreenImage": "storm_ui_ingame_loadingscreen_battlefieldofeternity.dds",
               "mapObjectives": [
                 {
@@ -121,6 +123,8 @@ public class MapDataDocumentTests
         map.MapSize.Value.X.Should().Be(200);
         map.MapSize.Value.Y.Should().Be(215);
         map.ReplayPreviewImage.Should().Be("storm_ui_homescreenbackground_battlefieldofeternity.dds");
+        map.CustomMinimapImage.Should().Be("customminimap_battlefieldofeternity.png");
+        map.MinimapHoverImage.Should().Be("customminimap_hover_battlefieldofeternity.png");
         map.LoadingScreenImage.Should().Be("storm_ui_ingame_loadingscreen_battlefieldofeternity.dds");
         map.MapObjectives.Should().HaveCount(2);
         map.MapObjectives[0].Title!.RawText.Should().Be("Immortals");

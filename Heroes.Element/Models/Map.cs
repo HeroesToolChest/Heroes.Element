@@ -61,6 +61,16 @@ public class Map : ElementObject, IName
     public string? ReplayPreviewImage { get; set; }
 
     /// <summary>
+    /// Gets or sets the image used as the minimap.
+    /// </summary>
+    public string? CustomMinimapImage { get; set; }
+
+    /// <summary>
+    /// Gets or sets the image used when hovering over the minimap.
+    /// </summary>
+    public string? MinimapHoverImage { get; set; }
+
+    /// <summary>
     /// Gets or sets the image used in the loading screen.
     /// </summary>
     public string? LoadingScreenImage { get; set; }
@@ -74,6 +84,16 @@ public class Map : ElementObject, IName
     /// Gets or sets the relative path of the image that resides in CASC or on file.
     /// </summary>
     internal ImagePath? ReplayPreviewImagePath { get; set; }
+
+    /// <summary>
+    /// Gets or sets the relative path of the image that resides in CASC or on file.
+    /// </summary>
+    internal ImagePath? CustomMinimapImagePath { get; set; }
+
+    /// <summary>
+    /// Gets or sets the relative path of the image that resides in CASC or on file.
+    /// </summary>
+    internal ImagePath? MinimapHoverImagePath { get; set; }
 
     /// <summary>
     /// Gets or sets the relative path of the image that resides in CASC or on file.
