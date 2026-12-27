@@ -36,6 +36,7 @@ public class SkinSerializerTests
         skin.VariationSkinIds.Add("AbathurMechaVar3");
         skin.VoiceLineIds.Add("AbathurMecha_VoiceLine01");
         skin.VoiceLineIds.Add("AbathurMecha_VoiceLine02");
+        skin.MountCategoryIds.Add("AbathurMechaForm");
 
         // act
         string json = JsonSerializer.Serialize(skin, serializerSettings.GetJsonSerializerDataOptions());
@@ -67,6 +68,9 @@ public class SkinSerializerTests
               "voiceLineIds": [
                 "AbathurMecha_VoiceLine01",
                 "AbathurMecha_VoiceLine02"
+              ],
+              "mountCategoryIds": [
+                "AbathurMechaForm"
               ],
               "searchText": "Mecha Abathur Robot Mechanical",
               "description": "An alternate skin for the Evolution Master.",

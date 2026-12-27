@@ -93,6 +93,9 @@ public class SkinDataDocumentTests
               "voiceLineIds": [
                 "AbathurMecha_VoiceLine01",
                 "AbathurMecha_VoiceLine02"
+              ],
+              "mountCategoryIds": [
+                "AbathurMechaForm"
               ]
             }
           }
@@ -128,6 +131,8 @@ public class SkinDataDocumentTests
             .And.Contain("AbathurMechaVar2", "AbathurMechaVar3");
         skin.VoiceLineIds.Should().HaveCount(2)
             .And.Contain("AbathurMecha_VoiceLine01", "AbathurMecha_VoiceLine02");
+        skin.MountCategoryIds.Should().ContainSingle()
+            .And.Contain("AbathurMechaForm");
     }
 
     [TestMethod]
