@@ -1,4 +1,4 @@
-﻿namespace Heroes.Element.Models.Types;
+namespace Heroes.Element.Models.Types;
 
 /// <summary>
 /// Specifies the type of vital.
@@ -16,7 +16,7 @@ public enum VitalType
     Life,
 
     /// <summary>
-    /// Indicates a mana vital type.
+    /// Indicates a shields vital type.
     /// </summary>
     Shields,
 
